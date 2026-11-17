@@ -30,11 +30,11 @@
        [((~literal get) key) ; get value
            #'(hash-ref json-expr 'key)])]))
 
-(define url "https://content.guardianapis.com/search?tag=environment/recycling&api-key=df8faaab-b349-41a0-b634-e5a6bbd6e7e2")
+(define url "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?region=us&lang=en&contentorigin=espn&event=401772984")
 (define json
     (call/input-url (string->url url)
             get-pure-port
             (compose string->jsexpr port->string)))
 
-(foo [(at response) (each results) (get pillarName)] json)
+(foo [(at boxscore) (each teams) (get homeAway)] json)
 ; (foo [] json) ; returns original json
